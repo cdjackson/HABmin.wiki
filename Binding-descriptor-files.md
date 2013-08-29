@@ -1,6 +1,6 @@
 The binding descriptor files are not strictly part of HABmin, and need to be included with the binding as part of openHAB. However, since they are needed by the REST interface, I'm defining this as part of HABmin for now. Expect this to move to openHAB later.
 
-So, consider this a proposal to be included within openHAB...
+So, consider this a proposal to be included within openHAB (see [openHAB issue 420](https://code.google.com/p/openhab/issues/detail?id=420).
 
 The purpose of the binding descriptor is to allow the binding to describe its configuration requirements to the REST interface, and on to the web configuration interface. This therefore needs to describe all the configuration parameters, provide a description to assist the user, and provide checking information to allow cross checking within the GUI.
 
