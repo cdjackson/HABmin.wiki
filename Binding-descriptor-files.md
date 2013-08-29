@@ -16,12 +16,27 @@ A few things to look at -:
 * Linking the interface parameter in the item configuration to the interface definitions so that the user gets a list to select from.
 * More validation required? Regex, type, length?
 
-###General Binding Configuration
+###Binding Information
 ```
 <binding>
+	<!-- Full name presented to the user -->
+	<name>OWServer - EDS One Wire Server<name>
+	<!-- PID name used within the OSGi layer -->
+	<pid>owserver</pid>
+	<!-- Binding type: protocol, ui -->
+	<type>protocol</type>
+	<!-- Author -->
+	<author>Chris Jackson<author>
+	<!-- Current version of the binding to which the file is applicable -->
+	<version>1.3.0</version>
+	<!-- Minimum version of openHAB required to run this binding -->
+	<oh_version>1.3.0</oh_version>
+```
+
+###General Binding Configuration
+```
     <!-- Binding configuration settings -->
     <binding.config>
-		<pid>owserver</pid>
         <setting>
             <name>cache</name>
             <label>Cache Timeout</label>
@@ -38,7 +53,6 @@ A few things to look at -:
 ```
     <!-- The following lines specify the communications interface settings. These may be repeated multiple times -->
     </binding.interface>
-		<pid>owserver</pid>
         <setting>
             <name>host</name>
             <label>IP Address</label>
@@ -55,7 +69,6 @@ A few things to look at -:
 ```
     <!-- Item binding configuration -->
     <binding.items>
-		<pid>owserver</pid>
         <binding.io>
             <type>Input</type>
             <description></description>
@@ -76,9 +89,21 @@ A few things to look at -:
 ```
 <!-- Binding configuration for the OWServer binding in openHAB -->
 <binding>
+	<!-- Full name presented to the user -->
+	<name>OWServer - EDS One Wire Server<name>
+	<!-- PID name used within the OSGi layer -->
+	<pid>owserver</pid>
+	<!-- Binding type: protocol, ui -->
+	<type>protocol</type>
+	<!-- Author -->
+	<author>Chris Jackson<author>
+	<!-- Current version of the binding to which the file is applicable -->
+	<version>1.3.0</version>
+	<!-- Minimum version of openHAB required to run this binding -->
+	<oh_version>1.3.0</oh_version>
+
     <!-- Binding configuration settings -->
     <binding.config>
-		<pid>owserver</pid>
         <setting>
             <name>cache</name>
             <label>Cache Timeout</label>
@@ -113,7 +138,6 @@ A few things to look at -:
 
     <!-- The following lines specify the communications interface settings. These may be repeated multiple times -->
     </binding.interface>
-		<pid>owserver</pid>
         <setting>
             <name>host</name>
             <label>IP Address</label>
@@ -138,7 +162,6 @@ A few things to look at -:
 
     <!-- Item binding configuration -->
     <binding.items>
-		<pid>owserver</pid>
         <binding.io>
             <type>Input</type>
             <description></description>
