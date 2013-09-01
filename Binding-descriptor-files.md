@@ -20,18 +20,19 @@ A few things to look at -:
 ```
 <binding>
 	<!-- Full name presented to the user -->
-	<name>OWServer - EDS One Wire Server<name>
+	<name>OWServer - EDS One Wire Server</name>
 	<!-- PID name used within the OSGi layer -->
 	<pid>owserver</pid>
 	<!-- Binding type: protocol, ui -->
 	<type>protocol</type>
 	<!-- Author -->
-	<author>Chris Jackson<author>
+	<author>Chris Jackson</author>
 	<!-- Current version of the binding to which the file is applicable -->
 	<version>1.3.0</version>
 	<!-- Minimum version of openHAB required to run this binding -->
 	<oh_version>1.3.0</oh_version>
 ```
+
 
 ###General Binding Configuration
 ```
@@ -90,13 +91,13 @@ A few things to look at -:
 <!-- Binding configuration for the OWServer binding in openHAB -->
 <binding>
 	<!-- Full name presented to the user -->
-	<name>OWServer - EDS One Wire Server<name>
+	<name>OWServer - EDS One Wire Server</name>
 	<!-- PID name used within the OSGi layer -->
 	<pid>owserver</pid>
 	<!-- Binding type: protocol, ui -->
 	<type>protocol</type>
 	<!-- Author -->
-	<author>Chris Jackson<author>
+	<author>Chris Jackson</author>
 	<!-- Current version of the binding to which the file is applicable -->
 	<version>1.3.0</version>
 	<!-- Minimum version of openHAB required to run this binding -->
