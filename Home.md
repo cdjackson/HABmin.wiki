@@ -1,4 +1,6 @@
 Welcome to the HABmin wiki!
 
-# Information
+## Information
 [[Binding-descriptor-files]]
+
+
