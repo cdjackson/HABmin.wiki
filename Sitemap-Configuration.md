@@ -2,7 +2,7 @@ Sitemaps are used in openHAB to define the user interface - multiple sitemaps ca
  
 HABmin provides a drag-and-drop interface for defining sitemaps. The image below shows the sitemap editor screen.
  
-![Sitemap Config Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_sitemap.png)
+![Sitemap Config Screen](habmin_sitemap.png)
  
 To create a new sitemap, click on the "Add New Sitemap" button. This will prompt you for a name, and this will be sent to openHAB to create the new, blank, sitemap. You will then be able to click on this sitemap in the sitemaps list, and the editor will appear on the right of the window.
  
