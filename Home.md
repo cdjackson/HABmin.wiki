@@ -1,6 +1,11 @@
 Welcome to the HABmin wiki!
 
-## Information
-[[Binding-descriptor-files]]
+## OpenHAB Configuration
+* [[Item Configuration]]
+* [[Sitemap Configuration]]
+* [[Binding Configuration]]
 
+
+## Information
+* [[Binding descriptor files]]
 
