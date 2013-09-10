@@ -7,3 +7,9 @@ Clicking on the "Add Interface" button will produce a prompt for an interface na
 Once you have created a new interface, the properties for the interface will be presented in the properties list.
  
 Once all the configuration is finished, click the Save button. This will write the properties back to openHAB. A box will appear to confirm that the save was successful or if there was an error.
+
+### Implementation notes
+When the REST interface saves data, it does the following -:
+Searches the openhab.cfg file for the appropriate setting. If it exists, it replaces it. If it's a line that's commented out (with #), then it will also replace it. If the value you're setting is empty, the line will be commented out when saved.
+If an interface config value (ie one with a colon : in the parameter) is an empty value, it is removed from the config file. This is the only items that should be removed.
+If you add a setting into the config file, and it doesn't already exist, it will be placed at the end of the section containing other settings for this binding.
