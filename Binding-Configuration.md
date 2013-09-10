@@ -10,6 +10,6 @@ Once all the configuration is finished, click the Save button. This will write t
 
 ### Implementation notes
 When the REST interface saves data, it does the following -:
-Searches the openhab.cfg file for the appropriate setting. If it exists, it replaces it. If it's a line that's commented out (with #), then it will also replace it. If the value you're setting is empty, the line will be commented out when saved.
-If an interface config value (ie one with a colon : in the parameter) is an empty value, it is removed from the config file. This is the only items that should be removed.
+Searches the openhab.cfg file for the appropriate setting. If it exists, it replaces it. If it's a line that's commented out (with #), then it will also replace it (thus maintaining the configuration in the same place which keeps it with any description that may also be in the file). If the value you're setting is empty, the line will be commented out when saved (with #).
+If an interface config value (ie. one with a colon : in the parameter) is an empty value, it is removed from the config file. These are the only items that should be removed.
 If you add a setting into the config file, and it doesn't already exist, it will be placed at the end of the section containing other settings for this binding.
