@@ -13,3 +13,4 @@ Welcome to the HABmin wiki!
 The REST interfaces are likely to change when they are integrated "properly" into openHAB, however, for now this is what I've implemented...
 
 * [[REST Sitemap Config]]
+* [[REST Item Config]]
