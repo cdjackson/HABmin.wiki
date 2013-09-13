@@ -6,29 +6,82 @@ The item config RESTful interface (currently!) used in HABmin is defined below.
 * POST to _/rest/config/items/name_ will create a new item _name_ (not implemented yet)
 * DELETE to _/rest/config/items/name_ will delete the item _name_ (not implemented yet)
 
-Below is the format of the data returned for items. This is the raw configuration data from the model - it includes the binding strings, groups, label etc. Note that the label is split into different components (label, format, mapping, unit) so that it can be presented separately in the user interface.
+Below is the format of the data returned for items. This is the raw configuration data from the model - it includes the model, binding strings, groups, label, persistence etc. Note that the label is split into different components (label, format, mapping, unit) so that it can be presented separately in the user interface.
 
 
 ```
 {
     "item": [
         {
+            "model": "heatmiser",
             "type": "GroupItem",
-            "name": "Router",
-            "groups": [
-                "All",
-                "Network"
-            ]
+            "name": "Heating",
+            "groups": "All"
         },
         {
-            "type": "NumberItem",
-            "name": "ADSL_BytesReceived",
-            "icon": "network",
-            "binding": "snmp",
-            "label": "ADSL Bytes Received",
+            "model": "heatmiser",
+            "type": "SwitchItem",
+            "name": "LoungeThermostat_Enable",
+            "icon": "heating",
+            "binding": "heatmiser",
+            "label": "Lounge Heating Enable",
             "units": "",
-            "format": "%d",
-            "groups": "Router",
-            "bindings": "<[192.168.2.253:public:.1.3.6.1.2.1.2.2.1.10.10:10000]"
+            "format": "%s",
+            "groups": "Heating",
+            "bindings": "2:ONOFF",
+            "persistence": {
+                "service": "rrd4j",
+                "group": "Heating",
+                "strategies": [
+                    "everyChange",
+                    "everyMinute",
+                    "restoreOnStartup"
+                ]
+            }
+        },
+        {
+            "model": "owserver",
+            "type": "NumberItem",
+            "name": "Temperature_Boiler",
+            "icon": "temperature",
+            "binding": "owserver",
+            "label": "Boiler Temperature",
+            "units": "Â°C",
+            "format": "%.1f",
+            "groups": [
+                "Temperature",
+                "OneWire"
+            ],
+            "bindings": "<ow1:F90000012A608428:Temperature:10000",
+            "persistence": [
+                {
+                    "service": "db4o",
+                    "group": "Temperature",
+                    "strategies": [
+                        "everyChange",
+                        "everyHour"
+                    ]
+                },
+                {
+                    "service": "logging",
+                    "group": "Temperature"
+                },
+                {
+                    "service": "rrd4j",
+                    "group": "Temperature",
+                    "strategies": [
+                        "everyMinute",
+                        "restoreOnStartup"
+                    ]
+                },
+                {
+                    "service": "sql",
+                    "group": "Temperature",
+                    "strategies": [
+                        "everyChange",
+                        "everyHour"
+                    ]
+                }
+            ]
         },
 ```
