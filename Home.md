@@ -14,3 +14,4 @@ The REST interfaces are likely to change when they are integrated "properly" int
 
 * [[REST Sitemap Config]]
 * [[REST Item Config]]
+* [[REST Item Icons]]

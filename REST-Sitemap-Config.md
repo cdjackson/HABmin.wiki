@@ -2,7 +2,8 @@ The following is the definition of the REST sitemap configuration interface (cur
 
 * GET to _/rest/config/sitemap_ will get the list of sitemaps
 * GET to _/rest/config/sitemap/name_ will get the detail of the sitemap _name_
-* POST to _/rest/config/sitemap/name_ will create a new sitemap _name_
+* POST to _/rest/config/sitemap/name_ will create a new sitemap _name_. If _name_ already exists an error will be returned.
+* POST to _rest/config/sitemap/name?copy=sitemap_ will create a new sitemap _name_ with the same content as existing sitemap _sitemap_. If _name_ already exists an error will be returned. If _sitemap_ does not exist an error will be returned.
 * PUT to _/rest/config/sitemap/name_ will save the sitemap configuration
 * DELETE to _/rest/config/sitemap/name_ will delete the sitemap _name_
 
