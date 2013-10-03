@@ -32,8 +32,9 @@ A call to GET to _/rest/persistence/items_ will return the following
 ```
 <persistence>
   <items>
-    <type>NumberItem</type>
     <name>LoungeThermostat_FloorTemp</name>
+    <type>NumberItem</type>
+    <totalrecords>33</totalrecords>
     <icon>temperature</icon>
     <label>Lounge Floor Temperature</label>
     <groups>Heating</groups>
@@ -71,10 +72,10 @@ A call to GET to _/rest/persistence/servicename/itemname_ will return the follow
   <datapoints>1344</datapoints>
   <data>
     <time>1380718950000</time>
-    <value>18.875</value>
+    <state>18.875</state>
   </data>
   <data>
     <time>1380718960000</time>
-    <value>18.8125</value>
+    <state>18.8125</state>
   </data>
 ```
