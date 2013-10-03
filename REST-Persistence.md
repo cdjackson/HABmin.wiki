@@ -51,10 +51,7 @@ A call to GET to _/rest/persistence/items_ will return the following
     <label>Lounge Heating Temperature</label>
     <groups>Heating</groups>
     <groups>Temperature</groups>
-    <persistence>
-      <service>mysql</service>
-      <group>Temperature</group>
-    </persistence>
+    <services>mysql</services>
   </items>
 ```
 
