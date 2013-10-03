@@ -32,17 +32,17 @@ A call to GET to _/rest/persistence/items_ will return the following
 ```
 <persistence>
   <items>
-    <name>LoungeThermostat_FloorTemp</name>
+    <name>Temperature_GF_Corridor</name>
     <type>NumberItem</type>
-    <totalrecords>33</totalrecords>
     <icon>temperature</icon>
-    <label>Lounge Floor Temperature</label>
-    <groups>Heating</groups>
+    <label>Temperature</label>
+    <units>°C</units>
+    <format>%.1f</format>
     <groups>Temperature</groups>
-    <persistence>
-      <service>mysql</service>
-      <group>Temperature</group>
-    </persistence>
+    <groups>GF_Corridor</groups>
+    <services>rrd4j</services>
+    <services>db4o</services>
+    <services>mysql</services>
   </items>
   <items>
     <type>NumberItem</type>
