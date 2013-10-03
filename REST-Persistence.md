@@ -58,7 +58,7 @@ A call to GET to _/rest/persistence/items_ will return the following
 ```
 
 
-A call to GET to _/rest/persistence/<service>/<item>_ will return the following
+A call to GET to _/rest/persistence/servicename/itemname_ will return the following
 ```
 <history>
   <type>NumberItem</type>
