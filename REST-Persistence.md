@@ -3,7 +3,7 @@ The persistence RESTful interface used in HABmin is defined below. It is used to
 * GET to _/rest/persistence_ will list all persistence services registered with openHAB and all items that are configured for persistence on all services. The format for this call is not shown here, but is the same as performing a call to the next two services separately.
 * GET to _/rest/persistence/services_ will list all persistence services currently registered with openHAB
 * GET to _/rest/persistence/items_ will list all items that have persistence configured with any currently registered persistence service
-* GET to _/rest/persistence/<service>/<item>_ will provide data for the specified item, from the specified persistence service. Parameters are -:
+* GET to _/rest/persistence/servicename/itemname_ will provide data for the specified item, from the specified persistence service. Parameters are -:
   * starttime
   * endtime
   * page
