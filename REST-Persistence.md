@@ -1,0 +1,80 @@
+The persistence RESTful interface used in HABmin is defined below. It is used to get information on persistence services, items and data.
+
+* GET to _/rest/persistence_ will list all persistence services registered with openHAB and all items that are configured for persistence on all services. The format for this call is not shown here, but is the same as performing a call to the next two services separately.
+* GET to _/rest/persistence/services_ will list all persistence services currently registered with openHAB
+* GET to _/rest/persistence/items_ will list all items that have persistence configured with any currently registered persistence service
+* GET to _/rest/persistence/<service>/<item>_ will provide data for the specified item, from the specified persistence service. Parameters are -:
+  * starttime
+  * endtime
+  * page
+  * pagelength
+
+For the above, times can be provided in one of two formats.
+* Java/Javascript long time - the number of milliseconds since Jan 01 1970
+* A string in the format YYYY-MM-YY-HH-MM-SS
+
+
+A call to GET to _/rest/persistence/services_ will return the following
+```
+<persistence>
+  <services>
+    <name>mysql</name>
+    <actions>Create</actions>
+    <actions>Read</actions>
+    <actions>Update</actions>
+    <actions>Delete</actions>
+  </services>
+</persistence>
+```
+
+
+A call to GET to _/rest/persistence/items_ will return the following
+```
+<persistence>
+  <items>
+    <type>NumberItem</type>
+    <name>LoungeThermostat_FloorTemp</name>
+    <icon>temperature</icon>
+    <label>Lounge Floor Temperature</label>
+    <groups>Heating</groups>
+    <groups>Temperature</groups>
+    <persistence>
+      <service>mysql</service>
+      <group>Temperature</group>
+    </persistence>
+  </items>
+  <items>
+    <type>NumberItem</type>
+    <name>LoungeThermostat_RoomTemp</name>
+    <icon>temperature</icon>
+    <label>Lounge Heating Temperature</label>
+    <groups>Heating</groups>
+    <groups>Temperature</groups>
+    <persistence>
+      <service>mysql</service>
+      <group>Temperature</group>
+    </persistence>
+  </items>
+```
+
+
+A call to GET to _/rest/persistence/<service>/<item>_ will return the following
+```
+<history>
+  <type>NumberItem</type>
+  <name>Temperature_Boiler</name>
+  <statemax>57.0625</statemax>
+  <timemax>1380727703000</timemax>
+  <statemin>18.8125</statemin>
+  <timemin>1380718960000</timemin>
+  <stateavg>48.29706101190476</stateavg>
+  <datapoints>1344</datapoints>
+  <data>
+    <time>1380718950000</time>
+    <value>18.875</value>
+  </data>
+  <data>
+    <time>1380718960000</time>
+    <value>18.8125</value>
+  </data>
+```
