@@ -1,17 +1,22 @@
-
 When editing Items, you have a "Rules" tab. This tab lists a number of pre-defined rules as shown below.
+
 ![Rule List Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_item_rule_1.png)
 
-These rules are defined in a template file in XML format. The rule itself is defined, along with required imports, and variables required within the rules. When you click on the "Add Rule" button, HABmin presents a list of the variables for this rule which you can fill in. These are then replaced within the rule with the openHAB rule file is generated.
+
+These rules are defined in a library file in XML format. The rule itself is defined, along with required imports, and variables required within the rules. When you click on the "Add Rule" button, HABmin presents a list of the variables for this rule which you can fill in. These are then replaced within the rule with the openHAB rule file is generated.
 
 ![Rule Save Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_item_rule_2.png)
 
+
 When a rule is defined, the rule list is updated to show any linked items.
+
 ![Rule List Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_item_rule_3.png)
+
 
 Behind the scenes, HABmin saves all this configuration in a database (XML file if you want to look at it). It then generates the rules from this database. This means that if the rules template is updated, all copies of this rule can be updated easily.
 
-HABmin will automatically generate a new item if required. This is done for any rules that have the special variable _%%DerivedName%%_. HABmin will only create the base Item - it will not specify any groups, persistence or other attributes.
+HABmin will automatically generate a new item if required. This is done for any rules that have the special variable _%%DerivedItem%%_. HABmin will only create the base Item - it will not specify any groups, persistence or other attributes, but it will use the same format and icon as the original item.
+Currently, the new item is stored in a model file called "habmin.items". This could be changed to (for example) save the item into the same file as the original item.
 
 Once a rule is saved, the variables used in its generation are available for editing in the item _Properties_ tab. So, for example if you have a rule that updates a power item to display a lights power use in watts, and you change the lightbulb from 100W to 60W, all you need to do is change the number in the Item Properties and the rule will be updated.
 
@@ -29,9 +34,9 @@ The following rule template is defined in the template file
         <trigger>Item %%ItemName%% changed or</trigger>
         <trigger>Time cron "0 0 0 * * ?" or</trigger>
         <trigger>System started</trigger>
-        <action>postUpdate(%%DerivedName%%, %%ItemName%%.maximumSince(now.toDateMidnight).state)</action>
+        <action>postUpdate(%%DerivedItem%%, %%ItemName%%.maximumSince(now.toDateMidnight).state)</action>
         <variable>
-            <name>DerivedName</name>
+            <name>DerivedItem</name>
             <label>New Item Name</label>
             <value>%%ItemName%%_MaxToday</value>
             <description>The name of the new item.</description>
