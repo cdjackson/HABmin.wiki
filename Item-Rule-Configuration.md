@@ -27,7 +27,7 @@ Currently, the new item is stored in a model file called "habmin.items". This co
 
 Once a rule is saved, the variables used in its generation are available for editing in the item _Properties_ tab. So, for example if you have a rule that updates a power item to display a lights power use in watts, and you change the lightbulb from 100W to 60W, all you need to do is change the number in the Item Properties and the rule will be updated.
 
-The following rule template is defined in the library file
+The following rule template is defined in the library file. The filename is "rules_library.xml" and it's stored in the _openhab_ directory. I may add a "rules_library_user.xml" at some stage as well if there's demand.
 ```
     <rule>
         <name>PowerConsumptionNow</name>
