@@ -54,7 +54,7 @@ A description of the fields -:
 * **import** Specifies imports that are required by the rule. These are consolidated by all rules and added to the start of the rule file.
 * **trigger** Specifies the trigger conditions
 * **action** Specifies the action to perform
-* **variable** Lists variables that are used in the rule. HABmin will translate these when it writes the rules.
+* **variable** Lists variables that are used in the rule. HABmin will translate these when it writes the rules. Variable names can be anything you like, and when used in the rule (either other variable values, the action or trigger) should be surrounded by double percent signs (eg %%MyVariableName%%).
 
 
 The following rule is created
