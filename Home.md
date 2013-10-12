@@ -5,6 +5,7 @@ Welcome to the HABmin wiki!
 
 ### OpenHAB Configuration
 * [[Item Configuration]]
+ * [[Item Rule Configuration]]
 * [[Sitemap Configuration]]
 * [[Binding Configuration]]
 
