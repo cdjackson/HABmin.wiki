@@ -15,6 +15,11 @@ When a rule is defined, the rule list is updated to show any linked items.
 ![Rule List Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_item_rule_3.png)
 
 
+Any variables that aren't simply related to the setup of the rule will then be available in the _Item Properties_ page.
+
+![Rule List Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_item_rule_4.png)
+
+
 Behind the scenes, HABmin saves all this configuration in a database (XML file if you want to look at it). It then generates the rules from this database. This means that if the rules library is updated, all copies of this rule can be updated easily.
 
 HABmin will automatically generate a new item if required. This is done for any rules that have the special variable _%%DerivedItem%%_. HABmin will only create the base Item - it will not specify any groups, persistence or other attributes, but it will use the same format and icon as the original item.
@@ -25,23 +30,31 @@ Once a rule is saved, the variables used in its generation are available for edi
 The following rule template is defined in the library file
 ```
     <rule>
-        <name>MaximumToday</name>
-        <label>Maximum item value since midnight</label>
-        <itemtype>NumberItem</itemtype>
-        <description></description>
+        <name>PowerConsumptionNow</name>
+        <label>Calculate current power consumption</label>
+        <type>DerivedItem</type>
+        <itemtype>SwitchItem</itemtype>
+        <itemtype>DimmerItem</itemtype>
+        <description>Calculates the power consumed by the item given a user specified maximum power</description>
         <import>org.openhab.core.library.types.*</import>
-        <import>org.openhab.core.persistence.*</import>
         <import>org.openhab.model.script.actions.*</import>
-        <trigger>Item %%ItemName%% changed or</trigger>
-        <trigger>Time cron "0 0 0 * * ?" or</trigger>
-        <trigger>System started</trigger>
-        <action>postUpdate(%%DerivedItem%%, %%ItemName%%.maximumSince(now.toDateMidnight).state)</action>
+        <trigger>Item %%ItemName%% changed</trigger>
+        <action>var Number valState = %%ItemName%%.state as DecimalType</action>
+        <action>var Number valWatts = valState * %%UserWatts%%</action>
+        <action>postUpdate(postUpdate(%%DerivedItem%%, valWatts)</action>
         <variable>
             <name>DerivedItem</name>
             <label>New Item Name</label>
-            <value>%%ItemName%%_MaxToday</value>
+            <value>%%ItemName%%_Watts</value>
             <description>The name of the new item.</description>
             <scope>Setup</scope>
+        </variable>
+        <variable>
+            <name>UserWatts</name>
+            <label>User defined Watts</label>
+            <value>0</value>
+            <description>Maximum power the item consumes when ON</description>
+            <scope>Item</scope>
         </variable>
     </rule>
 ```
@@ -66,13 +79,13 @@ import org.openhab.core.library.types.*
 import org.openhab.core.persistence.*
 import org.openhab.model.script.actions.*
 
-// 
-rule "Weather_Temperature: Maximum item value since midnight"
+// Calculates the power consumed by the item given a user specified maximum power
+rule "DimmedLight: Calculate current power consumption"
 when
-  Item Weather_Temperature changed or
-  Time cron "0 0 0 * * ?" or
-  System started
+  Item DimmedLight changed
 then
-  postUpdate(Weather_Temperature_MaxToday, Weather_Temperature.maximumSince(now.toDateMidnight).state)
+  var Number valState = DimmedLight.state as DecimalType
+  var Number valWatts = valState * 60
+  postUpdate(postUpdate(DimmedLight_Watts, valWatts)
 end
 ```
