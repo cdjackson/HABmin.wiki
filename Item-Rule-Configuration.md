@@ -13,20 +13,19 @@ When a rule is defined, the rule list is updated to show any linked items.
 ![Rule List Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_item_rule_3.png)
 
 
-Behind the scenes, HABmin saves all this configuration in a database (XML file if you want to look at it). It then generates the rules from this database. This means that if the rules template is updated, all copies of this rule can be updated easily.
+Behind the scenes, HABmin saves all this configuration in a database (XML file if you want to look at it). It then generates the rules from this database. This means that if the rules library is updated, all copies of this rule can be updated easily.
 
 HABmin will automatically generate a new item if required. This is done for any rules that have the special variable _%%DerivedItem%%_. HABmin will only create the base Item - it will not specify any groups, persistence or other attributes, but it will use the same format and icon as the original item.
 Currently, the new item is stored in a model file called "habmin.items". This could be changed to (for example) save the item into the same file as the original item.
 
 Once a rule is saved, the variables used in its generation are available for editing in the item _Properties_ tab. So, for example if you have a rule that updates a power item to display a lights power use in watts, and you change the lightbulb from 100W to 60W, all you need to do is change the number in the Item Properties and the rule will be updated.
 
-The following rule template is defined in the template file
+The following rule template is defined in the library file
 ```
     <rule>
         <name>MaximumToday</name>
         <label>Maximum item value since midnight</label>
         <itemtype>NumberItem</itemtype>
-        <type>DerivedItem</type>
         <description></description>
         <import>org.openhab.core.library.types.*</import>
         <import>org.openhab.core.persistence.*</import>
@@ -44,6 +43,16 @@ The following rule template is defined in the template file
         </variable>
     </rule>
 ```
+
+A description of the fields -:
+* **name** This is the rule name. It **MUST** be unique as it's used to link everything together within the library
+* **label** This is the label that the user will see in the HABmin interface
+* **itemtype** (optional) If specified, this allows HABmin to display only rules that are applicable to particular item types. Multiple item types can be specified here. If not itemtype is specified, the rule will be available to all items.
+* **description** Provides a slighty longer description of the rule.
+* **import** Specifies imports that are required by the rule. These are consolidated by all rules and added to the start of the rule file.
+* **trigger** Specifies the trigger conditions
+* **action** Specifies the action to perform
+* **variable** Lists variables that are used in the rule. HABmin will translate these when it writes the rules.
 
 
 The following rule is created
