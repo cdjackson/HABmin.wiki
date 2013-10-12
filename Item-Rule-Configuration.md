@@ -41,7 +41,7 @@ The following rule template is defined in the library file. The filename is "rul
         <trigger>Item %%ItemName%% changed</trigger>
         <action>var Number valState = %%ItemName%%.state as DecimalType</action>
         <action>var Number valWatts = valState * %%UserWatts%%</action>
-        <action>postUpdate(postUpdate(%%DerivedItem%%, valWatts)</action>
+        <action>postUpdate(%%DerivedItem%%, valWatts)</action>
         <variable>
             <name>DerivedItem</name>
             <label>New Item Name</label>
@@ -86,6 +86,6 @@ when
 then
   var Number valState = DimmedLight.state as DecimalType
   var Number valWatts = valState * 60
-  postUpdate(postUpdate(DimmedLight_Watts, valWatts)
+  postUpdate(DimmedLight_Watts, valWatts)
 end
 ```
