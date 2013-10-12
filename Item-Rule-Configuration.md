@@ -5,6 +5,8 @@ When editing Items, you have a "Rules" tab. This tab lists a number of pre-defin
 
 These rules are defined in a library file in XML format. The rule itself is defined, along with required imports, and variables required within the rules. When you click on the "Add Rule" button, HABmin presents a list of the variables for this rule which you can fill in. These are then replaced within the rule with the openHAB rule file is generated.
 
+The "Delete Rule" button is available if the rule is already configured. Deleting a rule will only remove the rule and will not remove any Items that may have been produced when the rule was created.
+
 ![Rule Save Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_item_rule_2.png)
 
 
