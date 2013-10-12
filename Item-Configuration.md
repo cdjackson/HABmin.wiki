@@ -7,4 +7,6 @@ Once you select an item, the relevant configuration is displayed on the right wi
 Note that the item properties displays the groups that the item belongs to, however this can only be edited in the Groups tab.
  
 The bindings tab allows editing of the binding string. In a later version it is expected that this will be broken down as individual parameters rather than requiring the editing of the string itself.
+
+The Rules tab allows you to define rules for the item from a library of pre-defined rules as defined in [[Item Rule Configuration]]
  
