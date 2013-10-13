@@ -40,17 +40,19 @@ The following rule template is defined in the library file. The filename is "rul
         <import>org.openhab.model.script.actions.*</import>
         <trigger>Item %%ItemName%% changed</trigger>
         <action>var Number valState = %%ItemName%%.state as DecimalType</action>
-        <action>var Number valWatts = valState * %%UserWatts%%</action>
+        <action>var Number valWatts = valState * %%UserWatts%% / 100</action>
         <action>postUpdate(%%DerivedItem%%, valWatts)</action>
         <variable>
             <name>DerivedItem</name>
             <label>New Item Name</label>
+            <type>Number</type>
             <value>%%ItemName%%_Watts</value>
             <description>The name of the new item.</description>
             <scope>Setup</scope>
         </variable>
         <variable>
             <name>UserWatts</name>
+            <type>Number</type>
             <label>User defined Watts</label>
             <value>0</value>
             <description>Maximum power the item consumes when ON</description>
