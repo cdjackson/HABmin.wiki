@@ -9,6 +9,9 @@ Welcome to the HABmin wiki!
 * [[Sitemap Configuration]]
 * [[Binding Configuration]]
 
+### Binding Specific Configuration
+* [[Z Wave Configuration]]
+
 ### Information
 * [[Binding descriptor files]]
 

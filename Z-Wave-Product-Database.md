@@ -1,0 +1,124 @@
+This page (briefly) describes the XML product database used within HABmin for defining the ZWave devices.  Two types of file are used - the _products_ file, and the _device_ files.
+
+## Product File
+There is a single product file. This provides the top level manufacturer information and links to the individual device files.
+
+Part of the file is shown below. There is a section for each manufacturer, and within this, a section for each product. Products are linked using the _Type_ and _Id_, and this is specified within the _Reference_ tag. Multiple references are allowed for a single product, and this is shown in the Fibaro section.
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<Manufacturers>
+	<Manufacturer>
+		<Id>0086</Id>
+		<Name>Aeon Labs</Name>
+		<Product>
+			<Reference>
+				<Type>0002</Type>
+				<Id>0001</Id>
+			</Reference>
+			<Model>Z-Stick S2</Model>
+			<Label lang="en">USB Controller</Label>
+			<ConfigFile></ConfigFile>
+		</Product>
+	</Manufacturer>
+	<Manufacturer>
+		<Id>010F</Id>
+		<Name>Fibaro System</Name>
+		<Product>
+			<Reference>
+				<Type>0100</Type>
+				<Id>0104</Id>
+			</Reference>
+			<Reference>
+				<Type>0100</Type>
+				<Id>0106</Id>
+			</Reference>
+			<Reference>
+				<Type>0100</Type>
+				<Id>0107</Id>
+			</Reference>
+			<Reference>
+				<Type>0100</Type>
+				<Id>0109</Id>
+			</Reference>
+			<Model>FGD211</Model>
+			<Label lang="en">Universal Dimmer 500W</Label>
+			<ConfigFile>fibaro/fgd211.xml</ConfigFile>
+		</Product>
+```
+
+## Device File
+Individual _device_ files are required for each device. These are linked from the _product_ file using the _ConfigFile_ tag.
+
+The _device_ file consists of a few sections.
+* General information
+* Configuration parameters
+* Association configuration
+
+### General Information
+```
+<?xml version="1.0" encoding="utf-8"?>
+<Product>
+	<Model>FGD211</Model>
+	<Endpoints>2</Endpoints>
+	<Label lang="en">Universal Dimmer 500W</Label>
+```
+
+### Configuration Parameters
+```
+	<Configuration>
+		<Parameter>
+			<Index>1</Index>
+			<Type>list</Type>
+			<Default>255</Default>
+			<Size>1</Size>
+			<Label lang="en">Enable/Disable ALL ON/OFF</Label>
+			<Item>
+				<Value>0</Value>
+				<Label lang="en">ALL ON disabled/ ALL OFF disabled</Label>
+			</Item>
+			<Item>
+				<Value>1</Value>
+				<Label lang="en">ALL ON disabled/ ALL OFF active</Label>
+			</Item>
+			<Item>
+				<Value>2</Value>
+				<Label lang="en">ALL ON active / ALL OFF disabled</Label>
+			</Item>
+			<Item>
+				<Value>255</Value>
+				<Label lang="en">ALL ON active / ALL OFF active</Label>
+			</Item>
+			<Help lang="en">Activate/Deactive ALL ON/OFF</Help>
+		</Parameter>
+```
+
+### Association Configuration
+```
+	<Associations>
+		<Group>
+			<Index>1</Index>
+			<Maximum>5</Maximum>
+			<Label lang="en">Switch 1</Label>
+		</Group>
+		<Group>
+			<Index>2</Index>
+			<Maximum>5</Maximum>
+			<Label lang="en">Switch 2</Label>
+		</Group>
+		<Group>
+			<Index>3</Index>
+			<Maximum>1</Maximum>
+			<Label lang="en">Controller Updates</Label>
+			<SetToController>true</SetToController>
+		</Group>
+	</Associations>
+```
+
+## Multi Language Support
+The files support multiple languages. Each label, or help message can be duplicated with a language attribute. This is shown below.
+
+```
+<Label lang="en">Universal Dimmer 500W</Label>
+<Label lang="de">Universal Dimmer 500W in German</Label>
+```
