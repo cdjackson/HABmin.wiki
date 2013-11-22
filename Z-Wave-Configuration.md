@@ -1,6 +1,6 @@
 The Z-Wave configuration page allows reading and writing of node configuration parameters and association groups.
 
-It uses an [Z Wave Product Database][XML product database] to allow configuration of the parameters and associations. The database needs to be updated for each device in order that HABmin will work correctly with that device. There are a few places in which this information can be found - product documentation, Open Z-Wave, or online databases.
+It uses an [XML product database] to allow configuration of the parameters and associations. The database needs to be updated for each device in order that HABmin will work correctly with that device. There are a few places in which this information can be found - product documentation, Open Z-Wave, or online databases.
 
 On startup, the interface will just list the nodes and if the node type is found in the z-wave product database, it will list the manufacturer and product types for all known nodes. Clicking on "Parameters" under a node will allow you to click on a "Refresh" button which will request all the parameters for a node. These will then be listed  (if you don't click on the "Refresh" button, then no values will be listed since actual values aren't known).
 
