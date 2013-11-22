@@ -19,9 +19,10 @@ Clicking on some rows will introduce some tool button on the toolbar. These incl
  * _Refresh_ - will update the association groups. This requests all groups to be updated and saves them within the binding. Note that there is also a _Refresh_ button at each group level which will just request an update for that group.
 
 ![Z-Wave Associations Screen](habmin_zwave_associations.png)
+
 The image above shows the association configuration. For each node, all association groups will be displayed, and within these groups all known nodes will be displayed. It is then possible to select a node as a member or non-member of the group.
 
-**** Current Limitations
+#### Current Limitations
 * The system does not update after changes, so you need to refresh the display by clicking on the "Reload Properties" button.
 * There is limited checking for values against defined limits.
 * There is no check that you are adding more nodes into an association group than is allowed (presumably this won't do anything within the node).
