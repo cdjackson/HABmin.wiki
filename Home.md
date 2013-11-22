@@ -10,7 +10,7 @@ Welcome to the HABmin wiki!
 * [[Binding Configuration]]
 
 ### Binding Specific Configuration
-* [[ZWave Configuration]]
+* [[Z Wave Configuration]]
 
 ### Information
 * [[Binding descriptor files]]
