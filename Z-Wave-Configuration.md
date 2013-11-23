@@ -12,7 +12,7 @@ The image below shows the interface. Note that as soon as an item is changed, it
 
 Clicking on some rows will introduce some tool button on the toolbar. These include the following -:
 * Node level
- * _Save Node_ - will save the node XML files. This is useful if you've configured the node and want to save the current configuration
+ * _Save Node_ - will save the node XML files. This is useful if you've configured the node and want to save the current configuration to disk. Most information is of course stored in the node, so a refresh can get it back, but "Node name" and "Location" will not be saved if you don't click this button.
 * Configuration Parameters
  * _Refresh_ - will update the configuration parameters. This requests all known configuration parameters and saves them within the binding.
 * Association Groups
