@@ -1,6 +1,6 @@
 The Z-Wave configuration page allows reading and writing of node configuration parameters and association groups.
 
-It uses a [[Z Wave Product Database]] to allow configuration of the parameters and associations. The database needs to be updated for each device in order that HABmin will work correctly with that device. There are a few places in which this information can be found - product documentation, Open Z-Wave, or online databases.
+It uses a [[Z Wave Product Database]] to allow configuration of the parameters and associations. The database needs to be updated for each device in order that HABmin will work correctly with that device. There are a few places in which this information can be found - product documentation, Open Z-Wave, or online databases (eg. http://www.pepper1.net/zwavedb/ or http://products.z-wavealliance.org/).
 
 On startup, the interface will just list the nodes and if the node type is found in the z-wave product database, it will list the manufacturer and product types for all known nodes. Clicking on "Parameters" under a node will allow you to click on a "Refresh" button which will request all the parameters for a node. These will then be listed  (if you don't click on the "Refresh" button, then no values will be listed since actual values aren't known).
 
@@ -23,7 +23,7 @@ Clicking on some rows will introduce some tool button on the toolbar. These incl
 The image above shows the association configuration. For each node, all association groups will be displayed, and within these groups all known nodes will be displayed. It is then possible to select a node as a member or non-member of the group.
 
 #### Current Limitations
-* The system does not update after changes, so you need to refresh the display by clicking on the "Reload Properties" button.
+* The display does not update after changes, so you need to refresh the display by clicking on the "Reload Properties" button.
 * It probably doesn't handle battery devices properly (at least that's my experience). Presumably the commands need to be queued for the next device wakeup.
 * There is limited checking for values against defined limits.
 * There is no check that you are adding more nodes into an association group than is allowed (presumably this won't do anything within the node).
