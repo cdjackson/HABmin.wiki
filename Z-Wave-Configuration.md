@@ -24,6 +24,5 @@ The image above shows the association configuration. For each node, all associat
 
 #### Current Limitations
 * The display does not update after changes, so you need to refresh the display by clicking on the "Reload Properties" button.
-* It probably doesn't handle battery devices properly (at least that's my experience). Presumably the commands need to be queued for the next device wakeup.
 * There is limited checking for values against defined limits.
 * There is no check that you are adding more nodes into an association group than is allowed (presumably this won't do anything within the node).
