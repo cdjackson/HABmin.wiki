@@ -1,4 +1,4 @@
-HABmin allows you to access any queryable persistence store in openHAB. Currently it is relatively simply graphing of up to 8 channels.
+_HABmin_ allows you to access any queryable persistence store in openHAB. Currently it is relatively simply graphing of up to 8 channels.
 
 ![Graph Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_graph.png)
 
