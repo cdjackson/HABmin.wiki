@@ -26,6 +26,9 @@ The interface is a modern browser based system providing point and click, and dr
 * [[Sitemap Configuration]]
 * [[Binding Configuration]]
 
+### Rule Configuration
+* [[Rule Text Editor]]
+
 ### Binding Specific Configuration
 * [[Z Wave Configuration]]
 
