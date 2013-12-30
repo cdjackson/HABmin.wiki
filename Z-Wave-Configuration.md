@@ -1,4 +1,4 @@
-The Z-Wave configuration page allows reading and writing of node configuration parameters and association groups.
+The Z-Wave configuration page allows reading and writing of node configuration parameters, association groups, wakeup interval etc. It is designed to support manual configuration of zWave devices without having to resort to third party utilities to configure the network, which requires stopping openHAB.
 
 HABmin uses a [[Z Wave Product Database]] to allow configuration of the parameters and associations. The database needs to be updated for each device in order that HABmin will work correctly with that device. There are a few places in which this information can be found - product documentation, Open Z-Wave, or online databases (eg. http://www.pepper1.net/zwavedb/ or http://products.z-wavealliance.org/).
 
