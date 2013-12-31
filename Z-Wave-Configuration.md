@@ -22,6 +22,10 @@ Clicking on some rows will introduce some tool button on the toolbar. These incl
 
 The image above shows the association configuration. For each node, all association groups will be displayed, and within these groups all known nodes will be displayed. It is then possible to select a node as a member or non-member of the group.
 
+![Z-Wave Product Explorer](habmin_zwave_productexplorer.png)
+
+The image above shows the product explorer. This allows you to look at the devices that are currently included in the product database. The image above shows the command class view - classes with the yellow indicator are those that are not currently implemented by the zWave binding. New products can be added to the database - look at the [[Z-Wave Product Database]] page.
+
 #### Current Limitations
 * The display does not update after changes, so you need to refresh the display by clicking on the "Reload Properties" button.
 * There is limited checking for values against defined limits.
