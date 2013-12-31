@@ -1,8 +1,8 @@
-The rule editor allows editing of rule files. This provides a powerful low level editor to directly modify openHAB rules to use the full power of the system. 
+The rule editor allows editing of rule files. This provides a powerful editor to directly modify openHAB rules to use the full power of the system. 
 
 A list of rules is provided in the list on the left, and clicking on any of these rules will load the editor in the right side of the window.
 
-The rule editor provides a nice syntax highlighted editor for editing the openHAB rules, along with functions to ease the adding of content to the rules. 
+The rule editor provides a nice syntax highlighted editor, complete with code folding, for editing the openHAB rules, along with functions to ease the adding of content to the rules. 
 
 ![Rule Editor Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_rule_editor.png)
 
