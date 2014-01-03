@@ -6,7 +6,7 @@ On startup, the interface will just list the nodes and if the node type is found
 
 If the manufacturer and/or product aren't known, then the interface will list the manufacturer ID, device ID and device type. This will allow these devices to be added to the configuration database.
 
-The image below shows the interface. Note that as soon as an item is changed, it will be updated in the node.
+The image below shows the interface. Note that as soon as an item is changed in the GUI, the request will be sent to openHAB and it will be updated in the node.
 
 ![Z-Wave Config Screen](habmin_zwave.png)
 
@@ -18,9 +18,25 @@ Clicking on some rows will introduce some tool button on the toolbar. These incl
 * Association Groups
  * _Refresh_ - will update the association groups. This requests all groups to be updated and saves them within the binding. Note that there is also a _Refresh_ button at each group level which will just request an update for that group.
 
+## Configuring an Association
+Associations are used by zWave devices to send commands from one device to another, independent of the controller. This could be used to turn on a light when a movement sensor is triggered.
+Associations are also used to send state updates to the controller when the state of a device changes. For example, if you turn a light on, the device will let the controller know so that the state of the light is shown correctly within openHAB.
+
 ![Z-Wave Associations Screen](habmin_zwave_associations.png)
 
 The image above shows the association configuration. For each node, all association groups will be displayed, and within these groups all known nodes will be displayed. It is then possible to select a node as a member or non-member of the group.
+
+To add a node into an association group, the following steps should be followed -:
+* Expand the _Associations Groups_ in HABmin for the device you want to configure (ie the sending node) 
+* Expand the group that you want to modify. You will be presented with a list of all the nodes in your network.
+* Change the state of the node that you want to receive the command from _Non-Member_ to _Member_
+
+After the above steps have been completed, the association should be complete. Note that for battery devices, it can take a number of wakeup periods for the groups to be updated on the device.
+
+To verify that the association is correctly set, click on _Association Groups_ and click the _Refresh_ button on the toolbar. Wait a few seconds, then click the _Reload Properties_ button. (note that the refreshing of properties within the HABmin GUI isn't (currently) 100% reliable and you may need to refresh the GUI). Again, for battery devices, this can take a considerable amount of time to update.
+
+
+## Product Explorer
 
 ![Z-Wave Product Explorer](habmin_zwave_productexplorer.png)
 
