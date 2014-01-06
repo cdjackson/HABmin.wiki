@@ -54,6 +54,7 @@ Individual _device_ files are required for each device. These are linked from th
 
 The _device_ file consists of a few sections.
 * General information
+* Command classes supported
 * Configuration parameters
 * Association configuration
 
