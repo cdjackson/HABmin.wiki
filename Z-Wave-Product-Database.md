@@ -1,4 +1,6 @@
-This page (briefly) describes the XML product database used within HABmin for defining the ZWave devices.  Two types of file are used - the _products_ file, and the _device_ files. Note that HABmin provides a _Product Explorer_ to allow viewing of the database which allows database file content to be checked even without the device. The _Product Explorer_ lists all the configuration parameters, association groups and command classes. Command classes that are not currently supported within openHAB are indicated by a yellow warning indicator.
+This page (briefly) describes the XML product database used within HABmin for defining the Z-Wave devices. The database itself is not part of HABmin, but is linked into the Z-Wave binding. Modifications therefore need to be made to the database, and the binding recompiled.
+
+ Two types of file are used - the _products_ file, and the _device_ files. Note that HABmin provides a _Product Explorer_ to allow viewing of the database which allows database file content to be checked even without the device. The _Product Explorer_ lists all the configuration parameters, association groups and command classes. Command classes that are not currently supported within openHAB are indicated by a yellow warning indicator.
 
 ## Product File
 There is a single product file. This provides the top level manufacturer information and links to the individual device files.
@@ -67,15 +69,15 @@ The _device_ file consists of a few sections.
 ### Command Classes
 ```
 	<CommandClasses>
-		<Class>0x20</Class>
-		<Class>0x26</Class>
-		<Class>0x27</Class>
-		<Class>0x70</Class>
-		<Class>0x72</Class>
-		<Class>0x73</Class>
-		<Class>0x85</Class>
-		<Class>0x86</Class>
-		<Class>0x8e</Class>
+		<Class><id>0x20</id></Class>
+		<Class><id>0x26</id></Class>
+		<Class><id>0x27</id></Class>
+		<Class><id>0x70</id></Class>
+		<Class><id>0x72</id></Class>
+		<Class><id>0x73</id></Class>
+		<Class><id>0x85</id></Class>
+		<Class><id>0x86</id></Class>
+		<Class><id>0x8e</id></Class>
 	</CommandClasses>
 ```
 
