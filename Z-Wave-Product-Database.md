@@ -1,6 +1,10 @@
 This page (briefly) describes the XML product database used within HABmin for defining the Z-Wave devices. The database itself is not part of HABmin, but is linked into the Z-Wave binding. Modifications therefore need to be made to the database, and the binding recompiled.
 
- Two types of file are used - the _products_ file, and the _device_ files. Note that HABmin provides a _Product Explorer_ to allow viewing of the database which allows database file content to be checked even without the device. The _Product Explorer_ lists all the configuration parameters, association groups and command classes. Command classes that are not currently supported within openHAB are indicated by a yellow warning indicator.
+Within Eclipse, the database is shown in the zwave binding in the Project Explorer under a folder called _database_ (see the image below). Within here, there is the _products.xml_ file, which is the master device file, and a number of directories that contain the specific configuration for devices.
+
+![ZWave Product Database](https://raw.github.com/wiki/cdjackson/HABmin/habmin_zwave_database_eclipse.png)
+
+Two types of file are used - the _products_ file, and the _device_ files. Note that HABmin provides a _Product Explorer_ to allow viewing of the database which allows database file content to be checked even without the device. The _Product Explorer_ lists all the configuration parameters, association groups and command classes. Command classes that are not currently supported within openHAB are indicated by a yellow warning indicator.
 
 ## Product File
 There is a single product file. This provides the top level manufacturer information and links to the individual device files.
