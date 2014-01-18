@@ -23,5 +23,5 @@ To provide a German translation, in the file "de.json" you would have the follow
 }
 ```
 
-
+If you want to contribute language translations, that would be great. Please fork the code and send a pull request with the updated language file.
 
