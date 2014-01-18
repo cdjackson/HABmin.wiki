@@ -48,7 +48,7 @@ The image above shows the product explorer. This allows you to look at the devic
 NOTE: This is still experimental
 
 This allows you to visualise the links between nodes. It builds a neighbor list and when you click on a node, it highlights the nodes that that node can see.
-Grey nodes are not routing.
+Grey nodes are not listening.
 ![Z-Wave Network Diagram](habmin_zwave_network_diagram.png)
 
 Currently this is experimental. To try it out, you need to go to each node, and click on Neighbors, and click REFRESH. Do this for all nodes, then you can display the graph in the NETWORK tab.
