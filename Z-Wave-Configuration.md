@@ -45,6 +45,5 @@ To verify that the association is correctly set, click on _Association Groups_ a
 The image above shows the product explorer. This allows you to look at the devices that are currently included in the product database. The image above shows the command class view - classes with the yellow indicator are those that are not currently implemented by the zWave binding. New products can be added to the database - look at the [[Z-Wave Product Database]] page.
 
 #### Current Limitations
-* The display does not update after changes, so you need to refresh the display by clicking on the "Reload Properties" button.
 * There is limited checking for values against defined limits.
 * There is no check that you are adding more nodes into an association group than is allowed (presumably this won't do anything within the node).
