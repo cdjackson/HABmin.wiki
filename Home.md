@@ -34,6 +34,7 @@ The interface is a modern browser based system providing point and click, and dr
 
 ### Information
 * [[Binding descriptor files]]
+* [[Language Support]]
 
 ### REST interfaces
 * [[REST Sitemap Config]]
