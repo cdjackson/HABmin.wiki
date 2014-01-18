@@ -44,6 +44,16 @@ To verify that the association is correctly set, click on _Association Groups_ a
 
 The image above shows the product explorer. This allows you to look at the devices that are currently included in the product database. The image above shows the command class view - classes with the yellow indicator are those that are not currently implemented by the zWave binding. New products can be added to the database - look at the [[Z-Wave Product Database]] page.
 
+## Network Diagram
+NOTE: This is still experimental
+
+This allows you to visualise the links between nodes. It builds a neighbor list and when you click on a node, it highlights the nodes that that node can see.
+Grey nodes are not routing.
+![Z-Wave Network Diagram](habmin_zwave_network_diagram.png)
+
+Currently this is experimental. To try it out, you need to go to each node, and click on Neighbors, and click REFRESH. Do this for all nodes, then you can display the graph in the NETWORK tab.
+
+
 #### Current Limitations
 * There is limited checking for values against defined limits.
 * There is no check that you are adding more nodes into an association group than is allowed (presumably this won't do anything within the node).
