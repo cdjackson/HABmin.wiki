@@ -1,8 +1,8 @@
-HABmin supports multiple language. It uses the browser language to detect the language, and can then load a language set from this.
+HABmin supports multiple language. There is a _User Settings_ button in the top right corner of the window which allows setting of the language.
 
-Note that this is currently in development, and a lot (ie MOST) strings are still hardcoded in the code. I'll migrate this over in time.
+The default English strings are stored in /app/language/base.js. This provides a structure with all the English strings. To customise the strings, you need to make a new file called <language>.json in the same directory. Here <language> is the 2 digit country code defined by the ISO. So, for German, you would have "de.json". The system will use the default English strings unless a translation is provided in the translation file, so unless all strings are translated, you will end up with a mix of English and the native language. You won't have a situation where no strings are provided unless the language file specifies blanks.
 
-Strings are stored in /app/language/base.js. This provides a structure with all the English strings. To customise the strings, you need to make a new file called <language>.json in the same directory. Here <language> is the 2 digit country code defined by the ISO. So, for German, you would have "de.json".
+### Example files
 
 In base.js, you have the following -:
 ```
