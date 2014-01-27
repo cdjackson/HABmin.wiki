@@ -21,6 +21,8 @@ As features are added, the wiki is being updated - please take a look.
 
 * [[Persistence stores and graphing]]
 
+### Persistence services
+* [[Charting]]
 
 ### OpenHAB Configuration
 * [[Item Configuration]]
