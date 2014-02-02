@@ -2,6 +2,8 @@ _HABmin_ provides the ability to query a persistence store and graph the data.
 
 Note that if there are more than 1000 data points to plot, _HABmin_ will subsample the data to speed up the plotting.
 
+![Chart Window Recall](https://raw.github.com/wiki/cdjackson/HABmin/habmin_graph_recall.png)
+
 ## Saving charts
 HABmin allows you to save a chart and restore it with a single click. The save window allows considerable customisation of the graphing, from the line style, colour and width, to axis customisation.  Once the chart is saved, it can be loaded again in the _Graph List_ window from where it is also possible to edit the chart definition.
 
