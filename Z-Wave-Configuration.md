@@ -42,6 +42,9 @@ As indicated above, battery devices aren't quite so obvious in how they operate.
 
 To be able to set the association for a battery device in HABmin, firstly set the association as described above. Note that since HABmin is displaying the current setting, it will revert back to the original setting in the GUI, but the message will be queued to be sent when the device wakes up. Press the wakeup button on the device, and this should wake the device up and cause the association to be set. Then, you should select “Association Groups” for the device in HABmin and click the Refresh button to refresh the associations. Then press the wakeup button again - if all has gone well (not always the case with battery devices!) this should now show that the association is set.
 
+![Z-Wave Pending Request](habmin_zwave_pending_request.png)
+
+The image above shows that when there's an outstanding request, HABmin will highlight this with a yellow background. This will commonly be seen with battery devices, however it can also occur for mains powered devices (although it should only be for a short time). During this period, HABmin will show the new value that has been requested, however no acknowledgement has been received. Once an update has been received from the device, the yellow background will be removed and the new value will be presented.
 
 ## Product Explorer
 
