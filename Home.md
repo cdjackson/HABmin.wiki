@@ -35,6 +35,8 @@ As features are added, the wiki is being updated - please take a look.
 
 ### Binding Specific Configuration
 * [[Z Wave Configuration]]
+* [[Z Wave Network Healing]]
+* [[Z Wave Product Database]]
 
 ### Information
 * [[Binding descriptor files]]
