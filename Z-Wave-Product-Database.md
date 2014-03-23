@@ -72,6 +72,7 @@ The _device_ file consists of a few sections.
 
 ### Command Classes
 This section lists all the command classes supported by the device.
+
 ```
 	<CommandClasses>
 		<Class><id>0x20</id></Class>
@@ -88,6 +89,9 @@ This section lists all the command classes supported by the device.
 
 ### Endpoints
 **NOTE:** This is a new addition. It's not currently supported in the existing database - comments appreciated.
+
+The Endpoints section is intended to list all the endpoints supported by the device. It needs to provide information on the command classes supported by the endpoint and the type of sensor(s) supported.
+
 ```
 	<Endpoints>
 		<Endpoint>
@@ -102,6 +106,8 @@ This section lists all the command classes supported by the device.
 ```
 
 ### Configuration Parameters
+This provides a list of configuration parameters that the device supports.
+
 ```
 	<Configuration>
 		<Parameter>
@@ -131,6 +137,9 @@ This section lists all the command classes supported by the device.
 ```
 
 ### Association Configuration
+This section lists all the association groups supported by the device.
+Note the ```<SetToController>true</SetToController>``` tag is intended to tell the system that this should automatically be set to provide reports to the controller.
+
 ```
 	<Associations>
 		<Group>
