@@ -67,7 +67,6 @@ The _device_ file consists of a few sections.
 <?xml version="1.0" encoding="utf-8"?>
 <Product>
 	<Model>FGD211</Model>
-	<Endpoints>2</Endpoints>
 	<Label lang="en">Universal Dimmer 500W</Label>
 ```
 

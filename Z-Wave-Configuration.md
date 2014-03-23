@@ -8,7 +8,7 @@ On startup, the interface will just list the nodes and if the node type is found
 
 If the manufacturer and/or product aren't known, then the interface will list the manufacturer ID, device ID and device type. This will allow these devices to be added to the configuration database.
 
-The image below shows the interface. Note that as soon as an item is changed in the GUI, the request will be sent to openHAB and it will be updated in the node.
+The image below shows the interface. Note that as soon as an item is changed in the GUI, the request will be sent to openHAB and it will be updated in the node. Items with the pen icon, such as _Name_ and _Location_ in the image, can be edited. Items with the tag icon, such as _Manufacturer_ and _Product_ are static information only.
 
 ![Z-Wave Config Screen](habmin_zwave.png)
 
