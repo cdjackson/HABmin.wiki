@@ -97,9 +97,9 @@ The Endpoints section is intended to list all the endpoints supported by the dev
 		<Endpoint>
 			<id>1</id>
 			<label lang="en"></label>
-			<Class>
-				<id></id>
-				<type></type>
+			<Class>                     <!-- Multiple classes can be listed for each endpoint  -->
+				<id></id>           <!-- Required: Sets command class number               -->
+				<parm></parm>       <!-- Optional: Command class setting - eg. sensor type -->
 			</Class>
 		</Endpoint>
 	</Endpoints>
