@@ -72,6 +72,7 @@ The _device_ file consists of a few sections.
 ```
 
 ### Command Classes
+This section lists all the command classes supported by the device.
 ```
 	<CommandClasses>
 		<Class><id>0x20</id></Class>
@@ -84,6 +85,21 @@ The _device_ file consists of a few sections.
 		<Class><id>0x86</id></Class>
 		<Class><id>0x8e</id></Class>
 	</CommandClasses>
+```
+
+### Endpoints
+**NOTE:** This is a new addition. It's not currently supported in the existing database - comments appreciated.
+```
+	<Endpoints>
+		<Endpoint>
+			<id>1</id>
+			<label lang="en"></label>
+			<Class>
+				<id></id>
+				<type></type>
+			</Class>
+		</Endpoint>
+	</Endpoints>
 ```
 
 ### Configuration Parameters
