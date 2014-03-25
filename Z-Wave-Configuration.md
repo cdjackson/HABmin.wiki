@@ -37,7 +37,7 @@ After the above steps have been completed, the association should be complete. N
 
 To verify that the association is correctly set, click on _Association Groups_ and click the _Refresh_ button on the toolbar. Wait a few seconds, then click the _Reload Properties_ button. Again, for battery devices, this can take a considerable amount of time to update.
 
-### Associations on battery devices
+### Configuring battery devices
 As indicated above, battery devices aren't quite so obvious in how they operate. In zWave, battery devices are mostly sleeping, and they only wake up very occasionally (the duration is set in the Wakeup command class configuration). The binding therefore queues any messages to battery devices until they wake up - this can be every 10 minutes or so, or it could be once per day! For most (all?) battery devices, there's a button, or some other way to wake the device up, and this can be useful while configuring the devices.
 
 To be able to set the association for a battery device in HABmin, firstly set the association as described above. Note that since HABmin is displaying the current setting, it will revert back to the original setting in the GUI, but the message will be queued to be sent when the device wakes up. Press the wakeup button on the device, and this should wake the device up and cause the association to be set. Then, you should select “Association Groups” for the device in HABmin and click the Refresh button to refresh the associations. Then press the wakeup button again - if all has gone well (not always the case with battery devices!) this should now show that the association is set.
