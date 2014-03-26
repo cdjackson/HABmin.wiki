@@ -3,7 +3,17 @@ The zWave binding supports features to attempt to heal the network if nodes beco
 The network heal, and dead node handling within the binding should however allow for a reasonable response to occasional network problems. This page describes what happens.
 
 ## Dead node handling
-The binding checks for dead nodes every minute or so. If a dead node is detected, the binding will set the node to active again, and perform a heal on the dead node.
+The network monitor within the binding receives notifications when a device is classified as DEAD. A dead node is one that does not respond to a request after 3 tries. Clearly, for a radio based system where connectivity can be affected by electrical noise etc in the house, dropping a node out of the network when it doesn't respond to a request is a harsh punishment!
+
+The binding therefore attempts to deal with DEAD nodes in a reasonable way. It attempts to continue to communicate with them while also limiting the impact on the rest of the network. If we were to continue to send 3 retries to a DEAD node, this would block the network for 15 seconds, and could impact on other activities.
+
+Therefore, the following is implemented -:
+* Alive nodes are allowed 3 retries 
+* A periodic PING will be used at a slow rate to ensure a node is still ALIVE. This allows detection of communication problems before the node is required, and this can then be rectified.
+* If a node fails to respond after 3 retries it gets marked DEAD 
+* A notification will be sent to start a network heal on the DEAD node 
+* Any further commands etc sent to the DEAD node will still be sent, but no retries will be supported to avoid locking up the network 
+* As soon as a node responds, it gets marked ALIVE, and has full retry privileges restored 
 
 ## Nightly network heal
 A nightly heal will perform a complete network heal at a specified time. It is recommended that this is done when you're not expecting a lot of network activity since it can cause the network to slow down while the controller is updating neighbours and routes.
