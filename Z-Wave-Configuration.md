@@ -1,10 +1,12 @@
 The Z-Wave configuration page allows reading and writing of node configuration parameters, association groups, wakeup interval etc. It is designed to support manual configuration of zWave devices without having to resort to third party utilities to configure the network, which requires stopping openHAB.
 
-The Z-Wave configuration is available as additional properties pages in the Bindings configuration. When selecting the Z-Wave binding, you will get two additional pages to display the device configuration and the product explorer.
+The Z-Wave device status and configuration is available as additional properties pages in the Bindings configuration. When selecting the Z-Wave binding, you will get two additional pages to display the device configuration and the product explorer.
 
 HABmin uses a [[Z Wave Product Database]] to allow configuration of the parameters and associations. The database is linked into the Z-Wave binding and needs to be updated for each device in order that HABmin will work correctly with that device. There are a few places in which this information can be found - product documentation, Open Z-Wave, or online databases (eg. http://www.pepper1.net/zwavedb/ or http://products.z-wavealliance.org/).
 
 On startup, the interface will just list the nodes and if the node type is found in the z-wave product database, it will list the manufacturer and product types for all known nodes. Clicking on "Parameters" under a node will allow you to click on a "Refresh" button which will request all the parameters for a node. These will then be listed  (if you don't click on the "Refresh" button, then no values will be listed since actual values aren't known).
+
+The small indicator next to the device name can be grey, green or red. If it's grey, then it indicates that the device has not completed its initialisation. If red, the node is DEAD, and if green, it's ALIVE. Note that for battery devices, it can take some time for a device to complete its initialisation, so battery devices can stay grey for a long time (typically this can be a few hours after the binding starts - depending on the wakeup class configuration).
 
 If the manufacturer and/or product aren't known, then the interface will list the manufacturer ID, device ID and device type. This will allow these devices to be added to the configuration database.
 
