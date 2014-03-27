@@ -1,5 +1,7 @@
 The zWave binding supports features to attempt to heal the network if nodes become unresponsive. It must however be noted that the binding can't work miracles, and if you are constantly seeing dead nodes, then this is likely an issue with network topology. You should look at trying to rectify this by adding nodes to fill in blank areas etc.
 
+The _STATUS_ information displayed for a node in HABmin provides some information on how the node is performing. The _Dead_ line will show if the node is currently dead, but it also shows how many times the node has been dead (but subsequently recovered) since the binding started. The _Packet Statistics_ line shows how many packets have been retried out of the total number that have been sent (retries / total sent).
+
 The network heal, and dead node handling within the binding should however allow for a reasonable response to occasional network problems. This page describes what happens.
 
 ## Dead node handling
@@ -9,7 +11,7 @@ The binding therefore attempts to deal with DEAD nodes in a reasonable way. It a
 
 Therefore, the following is implemented -:
 * Alive nodes are allowed 3 retries 
-* A periodic PING will be used at a slow rate to ensure a node is still ALIVE. This allows detection of communication problems before the node is required, and this can then be rectified.
+* A periodic PING will be used at a slow rate to ensure a node is still ALIVE. This allows detection of communication problems before the node is required, and this can then be rectified. The PING is sent approximately every 90 seconds to the node that has been updated last, therefore if a node is routinely polled, it will not be polled further by the network monitor. Note also that battery devices are not polled.
 * If a node fails to respond after 3 retries it gets marked DEAD 
 * A notification will be sent to start a network heal on the DEAD node 
 * Any further commands etc sent to the DEAD node will still be sent, but no retries will be supported to avoid locking up the network 
