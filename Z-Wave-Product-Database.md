@@ -9,7 +9,7 @@ Two types of file are used - the _products_ file, and the _device_ files. Note t
 ## Product File
 There is a single product file. This provides the top level manufacturer information and links to the individual device files.
 
-Part of the file is shown below. There is a section for each manufacturer, and within this, a section for each product. Products are linked using the _Type_ and _Id_, and this is specified within the _Reference_ tag. Multiple references are allowed for a single product, and this is shown in the Fibaro section. Note that the _Type_ and _Id_ must be specified as hexadecimal values.
+Part of the file is shown below. There is a section for each manufacturer, and within this, a section for each product. Products are linked using the _Type_ and _Id_, as well as the _VersionMin_ and _VersionMax_, and this is specified within the _Reference_ tag. Multiple references are allowed for a single product, and this is shown in the Fibaro section. Note that the _Type_ and _Id_ must be specified as hexadecimal values. _VersionMin_ and _VersionMax_ are decimal values. With these specifiers, different config files may be specified for different versions of the device if needed.
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -21,6 +21,8 @@ Part of the file is shown below. There is a section for each manufacturer, and w
 			<Reference>
 				<Type>0002</Type>
 				<Id>0001</Id>
+				<VersionMin>0001</VersionMax>
+				<VersionMan>0001</VersionMax>
 			</Reference>
 			<Model>Z-Stick S2</Model>
 			<Label lang="en">USB Controller</Label>
