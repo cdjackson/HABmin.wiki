@@ -5,17 +5,17 @@ The _STATUS_ information displayed for a node in HABmin provides some informatio
 The network heal, and dead node handling within the binding should however allow for a reasonable response to occasional network problems. This page describes what happens.
 
 ## Dead node handling
-The network monitor within the binding receives notifications when a device is classified as DEAD. A dead node is one that does not respond to a request after 3 tries. Clearly, for a radio based system where connectivity can be affected by electrical noise etc in the house, dropping a node out of the network when it doesn't respond to a request is a harsh punishment!
+The network monitor within the binding receives notifications when a device is classified as DEAD. A DEAD node is one that does not respond to a request after 3 tries. Clearly, for a radio based system where connectivity can be affected by electrical noise etc in the house, dropping a node out of the network when it doesn't respond to a request is a harsh punishment! However, we also need to be careful that we're not slowing down the whole network just because one node has poor connectivity, so we need to keep an eye on how all our devices are working in order to keep the network running as best as it possibly can.
 
-The binding therefore attempts to deal with DEAD nodes in a reasonable way. It attempts to continue to communicate with them while also limiting the impact on the rest of the network. If we were to continue to send 3 retries to a DEAD node, this would block the network for 15 seconds, and could impact on other activities.
+The binding therefore attempts to deal with DEAD nodes in a reasonable way. It attempts to continue to communicate with them while also limiting the impact on the rest of the network. If we were to continue to send 3 retries to a DEAD node, this would block the network for 15 seconds, which could have an impact on other activities.
 
 Therefore, the following is implemented -:
-* Alive nodes are allowed 3 retries 
-* A periodic PING will be used at a slow rate to ensure a node is still ALIVE. This allows detection of communication problems before the node is required, and this can then be rectified. The PING is sent approximately every 90 seconds to the node that has been updated last, therefore if a node is routinely polled, it will not be polled further by the network monitor. Note also that battery devices are not polled.
-* If a node fails to respond after 3 retries it gets marked DEAD 
-* A notification will be sent to start a network heal on the DEAD node 
-* Any further commands etc sent to the DEAD node will still be sent, but no retries will be supported to avoid locking up the network 
-* As soon as a node responds, it gets marked ALIVE, and has full retry privileges restored 
+* ALIVE nodes are allowed 3 retries 
+* A periodic PING is used at a slow rate to ensure a node is still ALIVE. This allows detection of communication problems before the node is required, and this can then be rectified. It also allows us to determine the health of communications with the node, so we can take preventative measures. The PING is sent approximately every 90 seconds to the node that has been updated last, therefore if a node is routinely polled, it will not be polled further by the network monitor. Note also that battery devices are not polled.
+* If a node fails to respond after 3 retries it gets marked DEAD.
+* A notification will be sent to start a network heal on the DEAD node. 
+* Any further commands etc sent to the DEAD node will still be sent, but no retries will be supported to avoid locking up the network.
+* As soon as a node responds, it gets marked ALIVE, and has full retry privileges restored.
 
 ## Nightly network heal
 A nightly heal will perform a complete network heal at a specified time. It is recommended that this is done when you're not expecting a lot of network activity since it can cause the network to slow down while the controller is updating neighbours and routes.
