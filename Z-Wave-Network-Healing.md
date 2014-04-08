@@ -1,6 +1,6 @@
 The zWave binding supports features to attempt to heal the network if nodes become unresponsive. It must however be noted that the binding can't work miracles, and if you are constantly seeing dead nodes, then this is likely an issue with network topology. You should look at trying to rectify this by adding nodes to fill in blank areas etc.
 
-The _STATUS_ information displayed for a node in HABmin provides some information on how the node is performing. The _Dead_ line will show if the node is currently dead, but it also shows how many times the node has been dead (but subsequently recovered) since the binding started. The _Packet Statistics_ line shows how many packets have been retried out of the total number that have been sent (retries / total sent).
+The _STATUS_ information displayed for a node in HABmin provides some information on how the node is performing. The _Dead_ line will show if the node is currently dead, but it also shows how many times the node has been dead (but subsequently recovered) since the binding started. The _Packet Statistics_ line shows how many packets have been retried out of the total number that have been sent (retries / total sent). If there is a high number of retries, communications with the device may be considered unreliable and you should try to find ways of reducing this since it is likely that the device will occasionally be marked as DEAD.
 
 The network heal, and dead node handling within the binding should however allow for a reasonable response to occasional network problems. This page describes what happens.
 
@@ -11,7 +11,7 @@ The binding therefore attempts to deal with DEAD nodes in a reasonable way. It a
 
 Therefore, the following is implemented -:
 * ALIVE nodes are allowed 3 retries 
-* A periodic PING is used at a slow rate to ensure a node is still ALIVE. This allows detection of communication problems before the node is required, and this can then be rectified. It also allows us to determine the health of communications with the node, so we can take preventative measures. The PING is sent approximately every 90 seconds to the node that has been updated last, therefore if a node is routinely polled, it will not be polled further by the network monitor. Note also that battery devices are not polled.
+* A periodic PING is used at a slow rate to ensure a node is still ALIVE. This allows detection of communication problems before the node is required, and this can then be rectified. It also allows us to determine the health of communications with the node, so we can take preventative measures. The PING is sent approximately every 90 seconds to the node that has been updated last, therefore if a node is routinely polled, it will not be polled further by the network monitor. Note also that battery devices are not polled and polling is disabled during a heal.
 * If a node fails to respond after 3 retries it gets marked DEAD.
 * A notification will be sent to start a network heal on the DEAD node. 
 * Any further commands etc sent to the DEAD node will still be sent, but no retries will be supported to avoid locking up the network.
@@ -41,4 +41,3 @@ For mains nodes the heal function simply runs each node in turn, however for bat
 It is also possible to perform a manual heal by pressing the _Heal_ button in HABmin. This will do exactly the same as the nightly heal does.
 
 The above image shows the zWave node status - this has a line showing the heal status.
-
