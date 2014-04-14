@@ -11,14 +11,14 @@ The binding therefore attempts to deal with DEAD nodes in a reasonable way. It a
 
 Therefore, the following is implemented -:
 * ALIVE nodes are allowed 3 retries 
-* A periodic PING is used at a slow rate to ensure a node is still ALIVE. This allows detection of communication problems before the node is required, and this can then be rectified. It also allows us to determine the health of communications with the node, so we can take preventative measures. The PING is sent approximately every 90 seconds to the node that has been updated last, therefore if a node is routinely polled, it will not be polled further by the network monitor. Note also that battery devices are not polled and polling is disabled during a heal.
+* A periodic PING is used at a slow rate to ensure a node is still ALIVE. This allows detection of communication problems before the node is required, and this can then be rectified. It also allows us to determine the health of communications with the node, so we can take preventative measures. The PING is sent approximately every 90 seconds to the node that has been updated last, therefore if a node is routinely polled, it will not be polled further by the network monitor. Note also that battery devices are not polled and polling is disabled during a heal. Additionally, the ping will only be sent if there's no frames queued so that it doesn't impact on the normal running of the network.
 * If a node fails to respond after 3 retries it gets marked DEAD.
 * A notification will be sent to start a network heal on the DEAD node. 
 * Any further commands etc sent to the DEAD node will still be sent, but no retries will be supported to avoid locking up the network.
 * As soon as a node responds, it gets marked ALIVE, and has full retry privileges restored.
 
 ## Nightly network heal
-A nightly heal will perform a complete network heal at a specified time. It is recommended that this is done when you're not expecting a lot of network activity since it can cause the network to slow down while the controller is updating neighbours and routes.
+A nightly heal will perform a complete network heal at a specified time. It is recommended that this is done when you're not expecting a lot of network activity since it can cause the network to slow down while the controller is updating neighbours and routes. The network heal will not start a heal on a node if there's other traffic going on on the zwave network in order to reduce impact on the normal operation.
 Network heal is configured by setting the _healtime_ configuration parameter to a time (in hours) when you want the heal to run.
 
 The heal performs the following steps.
