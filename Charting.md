@@ -41,5 +41,5 @@ Where
 
 * _aaa_ (required) is the chart name saved in HABmin. It can accept spaces, but special http characters (&? etc) probably need escaping - I've not tested this.
 * _bbb_ (required) is the persistence service name.
-* _ccc_ (optional) sets the time period of the chart (currently in seconds). If not supplied, it defaults to the period set in HABmin for this chart.
+* _ccc_ (optional) sets the time period of the chart. If not supplied, it defaults to the period set in HABmin for this chart. Period can be specified either in seconds (number only) or on of the following (h,4h,8h,12h,d,2d,3d,4d,w,2w,3w,m,2m,3m,4m,6m,y).
 * _ddd_ (optional) sets the refresh period (in minutes). If not supplied, the chart will update every minute. 
