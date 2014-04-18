@@ -24,3 +24,22 @@ The following parameters can be configured for each axis
 * Data format
 * Maximum and minimum values (note that this doesn't necessarily set the actual values if there are multiple axis since it will align the axis).
 * Positioning of the axis (left or right of the chart)
+
+## Viewing charts in sitemaps
+Saved charts can be viewed in an openHAB sitemap so long as the client is a javascript enabled Webview. This has been tested in the ClassicUI and GreenT so far.
+
+![Chart In Sitemap](https://raw.github.com/wiki/cdjackson/HABmin/habmin_chart_sitemap.png)
+
+The image above shows a _HABmin_ chart in the openHAB classicUI.
+
+To use, configure the Webview URL (or other browser etc) to the following address -:
+
+```
+/habmin/chart.html&chart=aaa?service=bbb?period=ccc?refresh=ddd
+```
+Where
+
+* _aaa_ (required) is the chart name saved in HABmin. It can accept spaces, but special http characters (&? etc) probably need escaping - I've not tested this.
+* _bbb_ (required) is the persistence service name.
+* _ccc_ (optional) sets the time period of the chart (currently in seconds). If not supplied, it defaults to the period set in HABmin for this chart.
+* _ddd_ (optional) sets the refresh period (in minutes). If not supplied, the chart will update every minute. 
