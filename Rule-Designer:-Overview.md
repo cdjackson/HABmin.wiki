@@ -25,5 +25,5 @@ Comments have also been added to 3 of the blocks. These can be hidden by clickin
 
 When the rule is saved, _HABmin_ will generate an openHAB .rules file. **NOTE:** due to the state of development for this feature, it currently saves the rule as a .txt file. If you want to run it, you should change the file to .rules.
 
-**PUBLIC HEALTH WARNING:** This function is very much in its infancy. I value any feedback when you find that something doesn't work. If you find a bug, please open an issue and paste the .rules (or txt) file that _HABmin_ generates, and a picture of the rule designer.
+**PUBLIC HEALTH WARNING:** This function is very much in its infancy. I value any feedback when you find that something doesn't work. If you find a bug, [please open an issue](https://github.com/cdjackson/HABmin/issues/new) and paste the .rules (or txt) file that _HABmin_ generates, and a picture of the rule designer.
 
