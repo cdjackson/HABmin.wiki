@@ -19,6 +19,8 @@ Below this is a section with two timers - the first timer will turn the fan on i
 
 The above rule shows the use of items, variables and constants. Constants are initialised at the top of the rule, and can then be used within the rule. The editor allows you to easily use this constant, or to change its value. Variables are used within the rule to control a rule, or retain information between rule triggers. Items are of course openHAB items.
 
+Comments have also been added to 3 of the blocks. These can be hidden by clicking the **?** button.
+
 When the rule is saved, _HABmin_ will generate an openHAB .rules file. **NOTE:** due to the state of development for this feature, it currently saves the rule as a .txt file. If you want to run it, you should change the file to .rules.
 
 **PUBLIC HEALTH WARNING:** This function is very much in its infancy. I value any feedback when you find that something doesn't work.
