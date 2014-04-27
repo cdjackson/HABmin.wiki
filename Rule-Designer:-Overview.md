@@ -10,7 +10,7 @@ When the user starts a new rule, a single block is provided in the workspace. It
 
 The image above shows a simple rule. This rule will simply update an item ```RainGauge_Change24hr``` from the value of difference of the item ```Outside_RainGauge_Counter``` now, and 24 hours ago.
 
-The rule name is configured in the top of the rule block. Note that internally, HABmin uses a numeric identifier to uniquely identify the rule, and when the rule is saved to a .rules file, this identifier is used as part of the filename. This allows the name to be updated without generating multiple versions of the rule. For example, in the rule above, the rule name _Rain monitor: 24 hours_ will be saved into a file _[5]_rain_monitor__24_hours.rules_.
+The rule name is configured in the top of the rule block. Note that internally, HABmin uses a numeric identifier to uniquely identify the rule, and when the rule is saved to a .rules file, this identifier is used as part of the filename. This allows the name to be updated without generating multiple versions of the rule. For example, in the rule above, the rule name _Rain monitor: 24 hours_ will be saved into a file _(5)_rain_monitor__24_hours.rules_.
 
 ![Rule Designer Simple Example](https://raw.github.com/wiki/cdjackson/HABmin/habmin_rule_designer_eg2.png)
 
