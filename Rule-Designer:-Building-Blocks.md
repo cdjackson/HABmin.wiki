@@ -1,4 +1,9 @@
 
+### Rule
+
+Blocks | Description
+--- | --- 
+![Rule Designer](https://raw.github.com/wiki/cdjackson/HABmin/habmin_rule_designer_block_rule.png) | **Rule Block** This is the main block to start a rule. It has two sections - the declaration section where constants can be defined, and a rule section, where the body of the rule is defined. Variables may also be defined in the declaration section if a default value is required - if no default is needed, then the variable can simply be used in the rule and _HABmin_ will automatically define it.
 
 ### Items, Variables and Constants
 
