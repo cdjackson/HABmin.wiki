@@ -1,4 +1,4 @@
-A graphical rule designer is (currently in development) provided within _HABmin_. It provides a drag and drop interface to produce rule files - it may not support really complex rules, but the idea is that it provides a simple interface to produce the majority of rules that a user may want.
+A graphical rule designer is (currently in development) provided within _HABmin_. It provides a drag and drop interface to produce rule files - it may not support really complex rules (time will tell!), but the idea is that it provides a simple interface to produce the majority of rules that a user may want.
 
 ![Rule Designer](https://raw.github.com/wiki/cdjackson/HABmin/habmin_rule_designer.png)
 
