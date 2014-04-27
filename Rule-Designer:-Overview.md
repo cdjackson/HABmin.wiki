@@ -4,6 +4,8 @@ A graphical rule designer is (currently in development) provided within _HABmin_
 
 The image above shows the rule designer. On the left is a list of rules that have been developed with the interface, in the middle is the toolbox, and on the right is the rule workspace. To add blocks, drag them from the toolbox to the workspace. To delete blocks, simply drag them into the bin in the bottom left of the workspace.
 
+Information on block types can be found here [[Rule Designer: Building Blocks]].
+
 When the user starts a new rule, a single block is provided in the workspace. It allows you to drop into two areas - the first (top) being the list of definitions (variables, constants) that may be used in the rule. The second part is the rule itself.
 
 ![Rule Designer Simple Example](https://raw.github.com/wiki/cdjackson/HABmin/habmin_rule_designer_eg1.png)
