@@ -10,13 +10,13 @@ When the user starts a new rule, a single block is provided in the workspace. It
 
 ![Rule Designer Simple Example](https://raw.github.com/wiki/cdjackson/HABmin/habmin_rule_designer_eg1.png)
 
-The image above shows a simple rule. This rule will simply update an item ```RainGauge_Change24hr``` from the value of difference of the item ```Outside_RainGauge_Counter``` now, and 24 hours ago.
+The image above shows a simple rule. This rule will simply update an item ```RainGauge_Change24hr``` from the value of difference of the item ```Outside_RainGauge_Counter``` now, and 24 hours ago. This rule is described in more detail here ([[Rule Designer: Example 1]])
 
 The rule name is configured in the top of the rule block. Note that internally, HABmin uses a numeric identifier to uniquely identify the rule, and when the rule is saved to a .rules file, this identifier is used as part of the filename. This allows the name to be updated without generating multiple versions of the rule. For example, in the rule above, the rule name _Rain monitor: 24 hours_ will be saved into a file _(5)_rain_monitor__24_hours.rules_.
 
 ![Rule Designer Simple Example](https://raw.github.com/wiki/cdjackson/HABmin/habmin_rule_designer_eg2.png)
 
-The image above is a more complex rule - described in more detail her ([[Rule Designer: Example 2]]). It is used to control a bathroom fan based on the humidity of two rooms (the fan is actually a heat recovery system, so impacts both rooms). If the humidity of **either** room is above a setpoint, it turns the fan on. If the humidity of **both** rooms is below a different setpoint, it turns the fan off. A different ON/OFF setpoint provides some hystereses which ensures that the fan doesn't switch too often.
+The image above is a more complex rule - described in more detail here ([[Rule Designer: Example 2]]). It is used to control a bathroom fan based on the humidity of two rooms (the fan is actually a heat recovery system, so impacts both rooms). If the humidity of **either** room is above a setpoint, it turns the fan on. If the humidity of **both** rooms is below a different setpoint, it turns the fan off. A different ON/OFF setpoint provides some hystereses which ensures that the fan doesn't switch too often.
 Below this is a section with two timers - the first timer will turn the fan on if it's been off for 3 hours, and the second timer will turn the fan off after 10 minutes if it was turned on by the first timer.
 
 The above rule shows the use of items, variables and constants. Constants are initialised at the top of the rule, and can then be used within the rule. The editor allows you to easily use this constant, or to change its value. Variables are used within the rule to control a rule, or retain information between rule triggers. Items are of course openHAB items. Renaming a variable will rename all instances of that variable (or constant, or item) automatically, making using the same rule design multiple times with different items relatively easy.
