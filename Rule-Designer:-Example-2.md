@@ -55,6 +55,7 @@ then
   }
   else if(_timerA != null) {
     _timerA.cancel()
+    _timerA = null
   }
 
   // This timer turns the fan off after 10 minutes if it was turned on by the first timer.
@@ -69,6 +70,7 @@ then
   }
   else if(_timerB != null) {
     _timerB.cancel()
+    _timerB = null
   }
 end
 ```
