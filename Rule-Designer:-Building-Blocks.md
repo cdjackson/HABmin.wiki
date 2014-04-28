@@ -1,3 +1,4 @@
+Note that this is preliminary and these definitions could change during the initial development phase. If the blocks change, it may mean that a rule design can not be loaded!
 
 ### Rule
 
