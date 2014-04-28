@@ -16,7 +16,7 @@ import org.openhab.core.library.types.*
 import org.openhab.core.persistence.*
 import org.openhab.model.script.actions.*
 
-// Globals
+// Global Variables
 var boolean Override = false
 var Timer _timerA = null
 var Timer _timerB = null
@@ -39,7 +39,7 @@ then
 
     sendCommand(Bath_Fan_State, ON)
   }
-  else if((Override == false) && ((Bath_TempHum_Humidity.state < 68) && (Bed1_TempHum_Humidity.state < 68))) {
+  else if((Override == false) && (Bath_TempHum_Humidity.state < 68) && (Bed1_TempHum_Humidity.state < 68)) {
     sendCommand(Bath_Fan_State, OFF)
   }
 
