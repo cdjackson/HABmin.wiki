@@ -1,7 +1,11 @@
 This rule is used to control a bathroom fan based on the humidity of two rooms (the fan is actually a heat recovery system, so impacts both rooms). If the humidity of **either** room is above a setpoint, it turns the fan on. If the humidity of **both** rooms is below a different setpoint, it turns the fan off. A different ON/OFF setpoint provides some hystereses which ensures that the fan doesn't switch too often.
-Below this is a section with two timers - the first timer will turn the fan on if it's been off for 3 hours, and the second timer will turn the fan off after 10 minutes if it was turned on by the first timer.
+We also use some the timers to turn the fan on periodically even if the humidity is below the setpoint. Two timers are used to turn on the fan if it's been off for 3 hours, and to turn the it off after 10 minutes if it was turned on by the first timer.
 
 ![Rule Designer Simple Example](https://raw.github.com/wiki/cdjackson/HABmin/habmin_rule_designer_eg2.png)
+
+At the very top of the rule is the rule name. This is used within the rule, and must be unique.
+
+Under this is a Definitions section in the rule. Here we define two constants - these are used within the rule, but by defining them as constants here we make it easy to update later.
 
 Comments can be added to the rule by right clicking on a block and clicking "Add Comment". This will add a **?** icon to the block, and clicking on this will open a box for you to add the comment.
 Comments added is some blocks will also be added to the rule output file.
