@@ -35,7 +35,7 @@ The image above shows a _HABmin_ chart in the openHAB classicUI.
 To use, configure the Webview URL (or other browser etc) to the following address -:
 
 ```
-/habmin/chart.html&chart=aaa?service=bbb?period=ccc?refresh=ddd
+/habmin/chart.html?chart=aaa&service=bbb&period=ccc&refresh=ddd
 ```
 Where
 
