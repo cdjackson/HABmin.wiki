@@ -5,6 +5,7 @@
 - [[Binding Configuration]]
   - [[Z Wave Configuration]]
   - [[Z Wave Network Healing]]
+  - [[ZWave Device Inclusion]]
 - [[Charting]]
  - [[Persistence stores and graphing]]
 - Rules and Automation
