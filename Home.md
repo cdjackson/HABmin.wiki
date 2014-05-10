@@ -18,32 +18,3 @@ As features are added, the wiki is being updated - please take a look.
 
 ![Item Config Screen](https://raw.github.com/wiki/cdjackson/HABmin/habmin_itemconfig.png)
 
-
-* [[Persistence stores and graphing]]
-
-### Persistence services
-* [[Charting]]
-
-### OpenHAB Configuration
-* [[Item Configuration]]
- * [[Item Rule Configuration]]
-* [[Sitemap Configuration]]
-* [[Binding Configuration]]
-
-### Rule Configuration
-* [[Rule Text Editor]]
-
-### Binding Specific Configuration
-* [[Z Wave Configuration]]
-* [[Z Wave Network Healing]]
-* [[Z Wave Product Database]]
-
-### Information
-* [[Binding descriptor files]]
-* [[Language Support]]
-
-### REST interfaces
-* [[REST Sitemap Config]]
-* [[REST Item Config]]
-* [[REST Item Icons]]
-* [[REST Persistence]]
