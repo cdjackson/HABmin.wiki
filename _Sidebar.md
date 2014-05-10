@@ -6,6 +6,7 @@
   - [[Z Wave Configuration]]
   - [[Z Wave Network Healing]]
   - [[ZWave Device Inclusion]]
+  - [[ZWave SUC Controller Mode]]
 - [[Charting]]
  - [[Persistence stores and graphing]]
 - Rules and Automation
