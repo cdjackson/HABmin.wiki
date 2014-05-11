@@ -4,4 +4,4 @@ _HABmin_ provides functions to include and exclude devices from the ZWave networ
 
 Once the controller is in this mode, you should press the appropriate button on your device to include (or exclude) the device. Note that _HABmin_ will automatically end inclusion/exclusion mode once one device is complete (or after 30 seconds if no devices are found). If you want to include another device, you must repeat the above steps.
 
-*NOTE*: at the moment there is no feedback on this, so once you press the button to put the device into include/exclude mode, you should not wait for feedback in _HABmin_. Once complete you can update the node list by clicking on the zwave binding in the binding list and see if your new (or existing) device has been added (or removed). 
+*NOTE*: currently there is no feedback on this process, so once you press the button to put the device into include/exclude mode, you should not wait for feedback in _HABmin_. Once complete you can update the node list by clicking on the zwave binding in the binding list and see if your new (or existing) device has been added (or removed). 
