@@ -76,3 +76,7 @@ A call to GET to _/rest/persistence/servicename/itemname_ will return the follow
     <state>18.8125</state>
   </data>
 ```
+
+### Output Format
+
+Same output format are supported as offered by the [REST API](https://github.com/openhab/openhab/wiki/REST-API): XML, JSON, and JSONP. Access them via GET parameter ```type```: "?type=xml", "?type=json" or "?type=jsonp
