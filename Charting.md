@@ -9,7 +9,7 @@ HABmin allows you to save a chart and restore it with a single click. The save w
 
 ![Chart Save Window](https://raw.github.com/wiki/cdjackson/HABmin/habmin_graph_save.png)
 
-Up to 8 channels can be specified in a graph, and 4 axis can be defined.
+Up to 8 channels can be specified in a graph, and 4 axis can be defined. (If you really need more channels: Edit https://github.com/cdjackson/HABmin/blob/master/app/graph/itemList.js#L196)
 
 The following parameters can be configured for each item
 * The label text printed in the legend
