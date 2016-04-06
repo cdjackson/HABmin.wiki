@@ -21,7 +21,7 @@ variants are described more thoroughly in the installation example chapters (4, 
 When a Static Controller is configured as a SUC, the primary controller automatically sends 
 network updates to the SUC, e.g. when a new node is included to the network. The node will 
 therefore automatically appear in the SUC’s topology map. Other controllers in the network may 
-individually request the SUC for network updates. If no SUC is present the Primary Controller is 
+individually request a network topology update from the SUC. If no SUC is present the Primary Controller is 
 responsible of updating all controllers in the network, which will typically be a manual process for 
 the end-user. The SUC is capable of creating a new Primary Controller in case the original 
 Primary Controller is lost or malfunctioning. There can only be one SUC in each individual 
@@ -62,3 +62,8 @@ In order to have a working auto-healing function within the network, the followi
 
 ### Enabling SUC mode
 SUC mode can be enabled within the binding by setting the ```zwave:setSUC=true``` line in the openhab.cfg file.  This simply enables the SUC functionality in the controller - the binding doesn't do anything different other than enabling this function.
+
+***
+
+### Recommended usage
+Normally you would want your openHAB controller to be set as both the master (zwave:masterController) and as a SUC (zwave:setSUC).  This will allow openHAB to include devices into the network, and also allow the openHAB controller to respond to network topology update requests from any controllers that request it.  (e.g.:  scene controllers, secondary Z-sticks, etc.)
