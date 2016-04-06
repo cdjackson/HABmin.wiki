@@ -66,4 +66,4 @@ SUC mode can be enabled within the binding by setting the ```zwave:setSUC=true``
 ***
 
 ### Recommended usage
-Normally you would want your openHAB controller to be set as both the master (zwave:masterController) and as a SUC (zwave:setSUC).  This will allow openHAB to include devices into the network, and also allow the openHAB controller to respond to network topology update requests from any controllers that request it.  (e.g.:  scene controllers, secondary Z-sticks, etc.)
+Normally you would want your openHAB controller to be set as both the master (zwave:masterController) and as a SUC (zwave:setSUC).  This will allow openHAB to include devices into the network, tells openHAB to configure the devices to send reports to openHAB, and allows the openHAB controller to respond to network topology update requests from any controllers that request it.  (e.g.:  scene controllers, secondary Z-sticks, etc.)
