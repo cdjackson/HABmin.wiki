@@ -80,3 +80,6 @@ A call to GET to _/rest/persistence/servicename/itemname_ will return the follow
 ### Output Format
 
 Same output format are supported as offered by the [REST API](https://github.com/openhab/openhab/wiki/REST-API): XML, JSON, and JSONP. Access them via GET parameter ```type```: "?type=xml", "?type=json" or "?type=jsonp
+
+### Note Regarding REST API Paths
+The actual REST path may not be as described above. In testing on 0.1.4-snapshot, the URLs take the form of _http://<OpenHAB IP>:<OpenHAB Port>/services/habmin/persistence/services_.
